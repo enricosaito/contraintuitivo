@@ -8,9 +8,6 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // The only route under /api is the subscribe handler, which is POST-only
-      // and has nothing to index.
-      disallow: ["/api/"],
     },
     sitemap: absoluteUrl("/sitemap.xml"),
     // Names the canonical host, so the apex that 308s here is not treated as a

@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils"
 /**
  * A linha d'água: onde o papel termina e o mar do fim da página começa.
  *
- * Uma faixa na cor do bloco recortada em onda por uma máscara (`.sea-edge` em
- * globals.css), posta logo acima de um bloco escuro. Acima da onda
+ * Uma faixa no azul-marinho recortada em onda por uma máscara (`.sea-edge` em
+ * globals.css), posta logo acima de um bloco `dark navy`. Acima da onda
  * aparece o fundo da página; abaixo, a faixa encosta no azul do bloco, e a
  * página entra no mar por uma onda em vez de uma régua.
  *
@@ -15,29 +15,15 @@ import { cn } from "@/lib/utils"
  * em fração de pixel (o texto acima dá alturas como 549.25px), e sem a
  * sobreposição o antisserrilhado deixava um fio de papel entre os dois azuis.
  *
- * `flip` vira a onda de cabeça para baixo, para pendurá-la embaixo de um bloco
- * azul em vez de pousá-la em cima de um — é como a barra termina.
- *
- * `tone` é a superfície do bloco que a onda abre ou termina, e tem que ser a
- * mesma dele: `navy`, o mar do fim da página; `graphite`, a barra e o Por
- * quê? da home; `deep`, o fundo do `dark` puro, o masthead.
+ * Só ali: já pendeu também da barra, do masthead e do Por quê?, e repetida em
+ * toda divisão virava enfeite.
  */
-function SeaEdge({
-  flip,
-  tone = "navy",
-  className,
-}: {
-  flip?: boolean
-  tone?: "navy" | "graphite" | "deep"
-  className?: string
-}) {
+function SeaEdge({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
       className={cn(
-        "dark sea-edge -mb-px h-4 bg-background sm:h-6",
-        tone !== "deep" && tone,
-        flip && "-scale-y-100",
+        "dark navy sea-edge -mb-px h-4 bg-background sm:h-6",
         className
       )}
     />

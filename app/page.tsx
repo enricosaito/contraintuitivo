@@ -68,11 +68,9 @@ export default function Page() {
           Sem painel: encaixotado, o convite lia como anúncio deixado na
           página.
 
-          É o fundo do mar. A página entra nele pela onda da SeaEdge, e daqui
-          para baixo, com o rodapé, é uma faixa escura só, nos dois temas:
-          grafite, e no fim o marinho, que fica guardado para o convite. O
-          espaço acima da onda é margem, e fica com o fundo da página. O
-          rodapé, ao ver que está na home, não desenha a própria onda.
+          Depois do Por quê?, com o rodapé, é uma faixa marinho só, nos dois
+          temas. A única onda da página é a que entra nela; o rodapé, ao ver
+          que está na home, não desenha a dele.
 
           Duas faixas: o Por quê?, liso, e o lema da publicação com o navio e
           o convite, perto do rodapé — a gravura enfrentando o mar que o lema
@@ -91,16 +89,10 @@ export default function Page() {
           As gravuras são brancas sobre transparente, recoloridas para o
           claro do texto, e por isso só funcionam sobre fundo escuro; são
           decorativas, então `alt=""`. */}
-      <SeaEdge tone="graphite" className="mt-16 sm:mt-24" />
-      {/* Por quê?, o destino do "Sobre nós" do masthead. O `scroll-mt` é a
-          altura da onda de cima, para o salto parar com ela à vista. No
-          grafite um degrau acima do fundo, para se separar das cartas no tema
-          escuro. Duas colunas e não uma grade de cards: as cartas acima já
+      {/* Por quê?, o destino do "Sobre nós" do masthead. No fundo da
+          página, nos dois temas: o filete do título já o separa das cartas. Duas colunas e não uma grade de cards: as cartas acima já
           são uma lista. */}
-      <section
-        id="sobre"
-        className="dark graphite relative scroll-mt-4 bg-background py-20 text-foreground sm:scroll-mt-6 sm:py-28"
-      >
+      <section id="sobre" className="relative py-20 sm:py-28">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <h2 className="font-label text-[0.7rem] font-semibold tracking-[0.22em] text-muted-foreground uppercase">
             Por quê?
@@ -131,7 +123,7 @@ export default function Page() {
             </div>
           </div>
         </div>
-        {/* E o marinho volta subindo em onda, pousada no pé desta seção, sobre
+        {/* O marinho sobe em onda, pousada no pé desta seção, sobre
             o grafite dela. */}
         <SeaEdge className="absolute inset-x-0 bottom-0" />
       </section>

@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation"
 
 import { MASTHEAD_ID } from "@/components/home-masthead"
 import { BrandIcon } from "@/components/brand-icon"
-import { SeaEdge } from "@/components/sea-edge"
 import { SubscribeDialog } from "@/components/subscribe-dialog"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Wordmark } from "@/components/wordmark"
@@ -115,23 +114,20 @@ function SiteHeader() {
         // Fundo sólido, a cor da página. Já foi vidro fosco (translúcido, com
         // blur), mas o conteúdo passando por baixo sujava a barra.
         "bg-background",
-        // Sem borda embaixo: a barra termina numa onda, a SeaEdge virada que
-        // pende dela (no fim do <header>). É a superfície do mar, e o fim da
-        // página, que entra no mar pela mesma onda, é o fundo.
-        //
-        // Ao esconder, a barra sobe a própria altura mais a da onda (h-6 no
-        // sm), para que a onda não fique pendurada no topo da tela.
+        // Um filete embaixo, para a barra se separar da página no tema escuro.
+        // Já terminou numa onda; a onda agora é só do fim da página.
+        "border-b border-border",
         "transition-transform duration-200 ease-snappy",
         // No mobile, só numa carta. Fora dela a barra fica parada no celular:
         // carrega o botão da newsletter, e lá ele não tem outro lugar onde
         // esteja sempre à mão. Numa carta a tela é pequena demais para dividir
         // com uma barra fixa enquanto se lê, e o convite já está no rodapé;
-        // rolar para cima a traz de volta. A onda do mobile é h-4, daí o 1rem.
+        // rolar para cima a traz de volta.
         hidden
           ? [
               onLetter || behindMasthead
-                ? "-translate-y-[calc(100%+1rem)] sm:-translate-y-[calc(100%+1.5rem)]"
-                : "sm:-translate-y-[calc(100%+1.5rem)]",
+                ? "-translate-y-full"
+                : "sm:-translate-y-full",
               // Tabbing into a bar parked off-screen would focus something the
               // reader cannot see, so focus brings it back.
               "focus-within:translate-y-0",
@@ -208,13 +204,6 @@ function SiteHeader() {
           <SubscribeDialog className="h-[var(--btn)] gap-1.5 bg-clip-border px-2.5 font-sans text-[0.8125rem] tracking-normal normal-case sm:gap-2 sm:px-4 sm:text-[0.9375rem]" />
         </div>
       </div>
-
-      {/* A onda que termina a barra, pendurada embaixo dela. */}
-      <SeaEdge
-        flip
-        tone="graphite"
-        className="absolute inset-x-0 top-full -mt-px"
-      />
     </header>
   )
 }

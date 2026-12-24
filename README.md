@@ -73,9 +73,6 @@ recortado; e as duas constantes (`0.12em` de baseline, `-0.15em` de kern
 | `app/cartas/page.tsx`  | Cartas — arquivo completo                         |
 | `app/cartas/[slug]/`   | Página de leitura (pré-renderizada por slug)      |
 | `app/assinar/page.tsx` | Página de assinatura                              |
-| `app/api/subscribe/`   | Route handler que recebe o e-mail                 |
-| `lib/newsletter.tsx`   | Resend: cadastro na lista + e-mail de boas-vindas |
-| `emails/`              | Templates de e-mail (react-email)                 |
 | `content/cartas/*.md`  | **Os textos.** Uma carta = um arquivo             |
 | `lib/letters/`         | Modelo, validação e a camada de acesso            |
 | `lib/site.ts`          | Nome, tagline, links sociais, itens do menu       |
@@ -250,64 +247,22 @@ Sem ele, `components/sign-off.tsx` mostra o nome em Playfair itálico como
 fallback. Coloque o arquivo em `public/` (ou aponte `fontSrc` para outro) e a
 animação de escrita liga sozinha.
 
-## A lista (Resend)
+## A lista (Substack)
 
-Quem assina vai para uma lista no [Resend](https://resend.com) e recebe na hora
-um e-mail de boas-vindas. O caminho inteiro:
+A lista e o envio das cartas moram no Substack (`site.substack`, em
+`lib/site.ts`). O site não guarda e-mail nenhum: `components/subscribe-form.tsx`
+é um formulário GET que abre a página de assinar de lá, em outra aba, com o
+e-mail já preenchido, e o leitor confirma ali.
 
-```
-components/subscribe-form.tsx  →  app/api/subscribe/route.ts  →  lib/newsletter.tsx
-                                                                      ↓
-                                                              emails/welcome.tsx
-```
+O `?email=` que preenche o campo funciona, mas não é documentado pelo Substack.
+Se parar, o leitor só digita o e-mail de novo.
 
-- **`lib/newsletter.tsx`** é onde mora tudo que é Resend. O route handler só
-  valida o e-mail e traduz o resultado para português.
-- **`emails/welcome.tsx`** é o e-mail, em [react-email](https://react.email).
-  As cores vêm de `emails/theme.ts` — os mesmos tokens do site, achatados para
-  hex porque cliente de e-mail não entende `oklch` nem custom property.
-
-### Variáveis de ambiente
-
-Copie `.env.example` para `.env.local` e preencha:
-
-| Variável             | Para quê                                                         |
-| -------------------- | ---------------------------------------------------------------- |
-| `RESEND_API_KEY`     | chave em resend.com/api-keys (precisa de acesso a contacts)      |
-| `RESEND_AUDIENCE_ID` | a lista. O Resend renomeou Audiences para Segments —             |
-| `RESEND_SEGMENT_ID`  | use a que o seu painel mostrar; se as duas existirem, vence esta |
-| `RESEND_FROM`        | remetente, em domínio verificado. Opcional                       |
-
-Em produção, as mesmas chaves no projeto da Vercel (`vercel env add`).
-
-**Sem `RESEND_API_KEY` o formulário continua funcionando de ponta a ponta** — o
-e-mail só é escrito no log e nada é guardado (`"stored": false` na resposta).
-Dá para mexer no visual do formulário offline sem gastar envio.
-
-> Se você acabou de apagar ou mudar o `.env.local`, reinicie o `npm run dev`:
-> o servidor já rodando mantém as variáveis antigas em memória.
-
-### O que acontece quando alguém assina
-
-| Situação                         | Resultado                                   |
-| -------------------------------- | ------------------------------------------- |
-| e-mail novo                      | entra na lista + recebe as boas-vindas      |
-| já estava na lista               | nada acontece, não recebe um segundo e-mail |
-| tinha cancelado antes            | volta para a lista + recebe as boas-vindas  |
-| Resend fora do ar / chave errada | 502, e o erro sai no log com nome e status  |
-
-O leitor vê a mesma mensagem nos três primeiros casos — um formulário público
-não deve confirmar para um estranho se um endereço já está cadastrado.
-
-### Ainda não existe
-
-Enviar a carta em si. O que está pronto é a lista e o e-mail transacional; a
-edição semanal ainda sai só no site. O próximo passo é um Broadcast do Resend
-alimentado pelo Markdown das cartas.
+O Substack não tem API pública para publicar: a carta sai primeiro aqui e
+depois é colada lá, à mão. O e-mail de boas-vindas também é configurado lá.
 
 ## Personalizando
 
-- **Textos do site, Instagram, e-mail:** `lib/site.ts`
+- **Textos do site, Instagram, Substack:** `lib/site.ts`
 - **Cores:** tokens em `app/globals.css` (`:root` e `.dark`). A paleta atual é
   papel `#f6f7f8`, tinta `#101112` e bronze `#b89062`.
 - **Fontes:** `Mermaid1001` (wordmark) + Jost (nav/botões) + Playfair Display

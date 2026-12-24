@@ -16,7 +16,7 @@
        do fim da página, onde está o convite, e a tela de assinar, que é o
        mesmo convite. Ver `.navy`, abaixo.
      - Escuro: grafite fundo, #151618. Um degrau acima dele, `.graphite`
-       separa a barra e o Por quê? da home. */
+       separa a barra. */
   --background: oklch(0.955 0.005 95);
   --foreground: oklch(0.23 0.004 260);
   --card: oklch(0.98 0.003 95);
@@ -96,7 +96,7 @@
 }
 
 /* O grafite um degrau acima do fundo escuro. Vai junto de `dark`, como o
-   `.navy`: a barra e o Por quê? da home, iguais nos dois temas. */
+   `.navy`: a barra, igual nos dois temas. */
 .graphite {
   --background: oklch(0.255 0.005 260);
   --primary-foreground: oklch(0.255 0.005 260);
@@ -137,6 +137,9 @@
   --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V9C20 9 30 3 60 4S100 11 130 10S175 1 205 3S230 9 240 9V16Z'/%3E%3C/svg%3E");
   -webkit-mask: var(--wave) repeat-x 0 100% / 240px 100%;
   mask: var(--wave) repeat-x 0 100% / 240px 100%;
+  /* Com zoom fracionado (o 125% do Windows) o pé da máscara vazava um fio no
+     topo. As cristas ficam bem abaixo desse pixel. */
+  clip-path: inset(1px 0 0);
 }
 
 /* O fundo do mar: linhas onduladas paralelas, como o mar das gravuras das

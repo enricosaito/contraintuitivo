@@ -17,15 +17,12 @@ export const site = {
   // A linha sob o nome no masthead da home, nas palavras do autor.
   descriptor: "Uma curadoria de filosofia, literatura, arte e tecnologia.",
   // The canonical host, with the `www.` — the apex 308s here, and this feeds
-  // `metadataBase`, the OG tags and the link in the welcome email.
+  // `metadataBase`, and the OG tags.
   url: "https://www.contraintuitivo.com.br",
+  /** A publicação no Substack, que guarda a lista e envia as cartas. */
+  substack: "https://enricosaito.substack.com",
   instagram: "https://instagram.com/o.contraintuitivo",
   instagramHandle: "@o.contraintuitivo",
-  // Not shown anywhere on the site: this is the address the welcome email
-  // replies to and unsubscribes go to, and the sender when `RESEND_FROM` is
-  // unset. It has to be on a domain verified in Resend, and
-  // contraintuitivo.com.br is not yet: until it is, this stays on the old one.
-  email: "carta@prismaconcept.com.br",
 } as const
 
 /**
