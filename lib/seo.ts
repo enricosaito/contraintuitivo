@@ -40,7 +40,7 @@ const publisher = {
     // The PNG rather than the SVG beside it: Google's logo guidance wants a
     // raster at least 112px on a side, and SVG support in rich results has
     // never been reliable.
-    url: absoluteUrl("/brand/prisma-wordmark.png"),
+    url: absoluteUrl("/brand/contraintuitivo-wordmark.png"),
     width: 1200,
     height: 630,
   },

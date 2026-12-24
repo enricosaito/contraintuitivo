@@ -8,7 +8,7 @@ import { LetterCard, LetterMetaLine } from "@/components/letter-card"
 import { LetterContents } from "@/components/letter-contents"
 import { LetterCover } from "@/components/letter-cover"
 import { VideoPlayer } from "@/components/video-player"
-import { PrismaIcon } from "@/components/prisma-icon"
+import { BrandIcon } from "@/components/brand-icon"
 import { commentsEnabled } from "@/lib/comments/config"
 import {
   getLetterBySlug,
@@ -152,7 +152,7 @@ export default async function Page({
           footer, above the signature, so nothing stands between the text and
           the conversation about it.
 
-          The end mark, as a printed magazine closes an article: the nib,
+          The end mark, as a printed magazine closes an article: the symbol,
           small and muted, between two hairlines that fade out toward the
           edges. Distinct from the `---` rules inside a letter, which are a
           plain full line — those divide parts, this one says it is over. */}
@@ -161,7 +161,7 @@ export default async function Page({
           className="mx-auto mt-14 flex max-w-[45rem] items-center gap-5 sm:mt-20"
         >
           <span className="h-px flex-1 bg-linear-to-r from-transparent to-muted-foreground/40" />
-          <PrismaIcon bare className="size-4 text-muted-foreground/70" />
+          <BrandIcon className="h-3.5 text-muted-foreground/70" />
           <span className="h-px flex-1 bg-linear-to-l from-transparent to-muted-foreground/40" />
         </div>
 

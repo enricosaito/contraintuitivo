@@ -8,7 +8,6 @@ import { SubscribeForm } from "@/components/subscribe-form"
 import { getPublishedLetters } from "@/lib/letters/source"
 import { jsonLdHtml, websiteJsonLd } from "@/lib/seo"
 import { site } from "@/lib/site"
-import beleza from "@/public/brand/beleza.png"
 import navio from "@/public/brand/navio.png"
 
 // Title and description come from the root layout; this exists for the
@@ -70,16 +69,19 @@ export default function Page() {
           página.
 
           É o fundo do mar. A página entra nele pela onda da SeaEdge, e daqui
-          para baixo, com o rodapé, é uma faixa azul-marinho só, nos dois
-          temas. O espaço acima da onda é margem, e fica com o fundo da
-          página. O rodapé, ao ver que está na home, não desenha a própria
-          onda: esta já é a dele.
+          para baixo, com o rodapé, é uma faixa escura só, nos dois temas:
+          grafite, e no fim o marinho, que fica guardado para o convite. O
+          espaço acima da onda é margem, e fica com o fundo da página. O
+          rodapé, ao ver que está na home, não desenha a própria onda.
 
-          Três faixas: um lema, o Por quê? no azul mais fundo, e o
-          lema da publicação com o navio e o convite, perto do rodapé — a gravura
-          enfrentando o mar que o lema nomeia. As linhas da gravura só no
-          último, que segue com elas cheias (`--sea-mask: none`) pelo rodapé:
-          as faixas de cima ficam lisas.
+          Duas faixas: o Por quê?, liso, e o lema da publicação com o navio e
+          o convite, perto do rodapé — a gravura enfrentando o mar que o lema
+          nomeia. As linhas da gravura só nela, cheias (`--sea-mask: none`),
+          e seguem assim pelo rodapé.
+
+          Já houve um lema antes do Por quê?, "Resgate a infinita beleza
+          escondida em sua vida". Saiu para virar carta um dia; a gravura
+          dele segue guardada em public/brand/beleza.png.
 
           `relative z-10` na última faixa porque o rodapé logo abaixo é
           posicionado (por causa da textura) e, vindo depois, pintava por cima
@@ -87,35 +89,18 @@ export default function Page() {
           `pb-4` tira o formulário de cima da junta.
 
           As gravuras são brancas sobre transparente, recoloridas para o
-          marfim do texto (#F5F1E8), e por isso só funcionam sobre o azul; são
+          claro do texto, e por isso só funcionam sobre fundo escuro; são
           decorativas, então `alt=""`. */}
-      <SeaEdge className="mt-16 sm:mt-24" />
-      {/* `z-10` para que a onda pendurada embaixo pinte por cima do Por quê?,
-          que vem depois.
-
-          É o destino do "Sobre nós" do masthead: este lema e o Por quê? logo
-          abaixo dizem quem somos. O `scroll-mt` é a altura da onda de cima,
-          para o salto parar com ela à vista e não cortar o mar no topo. */}
+      <SeaEdge tone="graphite" className="mt-16 sm:mt-24" />
+      {/* Por quê?, o destino do "Sobre nós" do masthead. O `scroll-mt` é a
+          altura da onda de cima, para o salto parar com ela à vista. No
+          grafite um degrau acima do fundo, para se separar das cartas no tema
+          escuro. Duas colunas e não uma grade de cards: as cartas acima já
+          são uma lista. */}
       <section
         id="sobre"
-        className="dark navy relative z-10 scroll-mt-4 bg-background pt-12 pb-20 text-foreground sm:scroll-mt-6 sm:pt-20 sm:pb-28"
+        className="dark graphite relative scroll-mt-4 bg-background py-20 text-foreground sm:scroll-mt-6 sm:py-28"
       >
-        <Lema
-          frase="Resgate a infinita beleza escondida em sua vida"
-          gravura={beleza}
-        />
-        {/* Termina em onda, como a barra: o marinho pende sobre o azul mais
-            fundo em vez de acabar numa régua. */}
-        <SeaEdge flip className="absolute inset-x-0 top-full -mt-px" />
-      </section>
-
-      {/* Por quê?, entre os dois lemas. No azul mais fundo do tema escuro, sem
-          o `navy`: é o meio do mar, mais escuro que a superfície acima e que
-          o fundo abaixo, e separa as duas gravuras. Sem as linhas da gravura:
-          elas ficam só no marinho, e o azul fundo liso marca a pausa entre os
-          dois. Duas colunas e não uma grade de cards: as cartas acima já são
-          uma lista. */}
-      <section className="dark relative bg-background py-20 text-foreground sm:py-28">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <h2 className="font-label text-[0.7rem] font-semibold tracking-[0.22em] text-muted-foreground uppercase">
             Por quê?
@@ -147,7 +132,7 @@ export default function Page() {
           </div>
         </div>
         {/* E o marinho volta subindo em onda, pousada no pé desta seção, sobre
-            o azul fundo dela. */}
+            o grafite dela. */}
         <SeaEdge className="absolute inset-x-0 bottom-0" />
       </section>
 

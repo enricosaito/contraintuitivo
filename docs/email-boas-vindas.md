@@ -15,7 +15,7 @@ mensagem** fica no outro.
 | Quem aparece como remetente           | variável `RESEND_FROM` | não é código — está no `.env.local` e na Vercel |
 | A linha de prévia na caixa de entrada | `emails/welcome.tsx`   | `<Preview>`                                     |
 | Os textos da mensagem                 | `emails/welcome.tsx`   | os `<Text>` e o `<Heading>`                     |
-| O selo no topo                        | `emails/welcome.tsx`   | `<Img ... prisma-selo-email.png>`               |
+| O selo no topo                        | `emails/welcome.tsx`   | `<Img ... contraintuitivo-selo-email.png>`               |
 | Cores e fontes                        | `emails/theme.ts`      | —                                               |
 | **A versão em texto puro**            | `lib/newsletter.tsx`   | `welcomeText()`                                 |
 
@@ -52,11 +52,11 @@ E-mail não é a web. O que vale no site não vale aqui:
 node --input-type=module -e '
 import sharp from "sharp";
 import fs from "node:fs";
-const arte = fs.readFileSync("public/icons/svg/prisma-icon-white-transparent.svg","utf8");
+const arte = fs.readFileSync("app/icon.svg","utf8");
 const paths = arte.slice(arte.indexOf("<g"), arte.indexOf("</g>")+4);
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><rect width="256" height="256" rx="44" fill="#1B1C1E"/>${paths}</svg>`;
 await sharp(Buffer.from(svg)).resize(96,96).flatten({background:"#ffffff"})
-  .png({compressionLevel:9,palette:false}).toFile("public/brand/prisma-selo-email.png");
+  .png({compressionLevel:9,palette:false}).toFile("public/brand/contraintuitivo-selo-email.png");
 '
 ```
 
