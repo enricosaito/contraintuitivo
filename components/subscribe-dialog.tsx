@@ -54,13 +54,9 @@ function SubscribeDialog({
         {/* A tela inteira, no mar: o convite toma a página em vez de flutuar
             numa caixa sobre ela, e não há fundo borrado porque não sobra
             página à vista. `dark navy` pinta o azul e o texto em giz nos dois
-            temas, como o rodapé; a `sea-texture` traz as linhas da
-            gravura subindo do pé da tela. A rolagem fica no Popup, para que um
-            celular deitado role o convite em vez de cortá-lo.
-
-            A textura vai num filho, e não no Popup: `.sea-texture` declara
-            `position: relative`, e por ser CSS solto ela vence o `fixed` do
-            Tailwind — o convite caía no fluxo, lá no pé da página. */}
+            temas, como o rodapé, mas liso: as linhas do mar são só do fim da
+            página. A rolagem fica no Popup, para que um celular deitado role
+            o convite em vez de cortá-lo. */}
         <Dialog.Popup
           className={cn(
             "dark navy fixed inset-0 z-50 overflow-y-auto bg-background text-foreground",
@@ -69,7 +65,7 @@ function SubscribeDialog({
             "motion-reduce:transition-none"
           )}
         >
-          <div className="sea-texture flex min-h-full flex-col">
+          <div className="relative flex min-h-full flex-col">
             <Dialog.Close
               aria-label="Fechar"
               className="absolute top-4 right-4 p-2 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:top-6 sm:right-6"

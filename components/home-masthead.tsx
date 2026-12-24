@@ -2,7 +2,6 @@ import Link from "next/link"
 import { RiLockLine } from "@remixicon/react"
 
 import { BrandIcon } from "@/components/brand-icon"
-import { SeaEdge } from "@/components/sea-edge"
 import { SubscribeDialog } from "@/components/subscribe-dialog"
 import { Wordmark } from "@/components/wordmark"
 import { formatDate, formatDateShort, formatIssue } from "@/lib/letters/format"
@@ -31,7 +30,7 @@ const LINK =
  * vista (ver site-header.tsx).
  *
  * No grafite fundo, o mesmo das Publicações logo abaixo no tema escuro,
- * nos dois temas; termina em onda, no mesmo tom.
+ * nos dois temas.
  */
 function HomeMasthead({ latest }: { latest?: LetterMeta }) {
   return (
@@ -131,11 +130,6 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
           </nav>
         </div>
       </div>
-      <SeaEdge
-        flip
-        tone="deep"
-        className="absolute inset-x-0 top-full -mt-px"
-      />
     </div>
   )
 }

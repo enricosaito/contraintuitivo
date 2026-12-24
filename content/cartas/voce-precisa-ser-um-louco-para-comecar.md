@@ -2,7 +2,7 @@
 title: "Tudo que precisava ser dito já foi dito, mas ninguém estava ouvindo"
 status: published
 issue: 1
-date: 2026-10-01
+date: 2026-12-29
 category: Arte
 readingMinutes: 5
 dek: A coragem de ser um iniciante e como começar algo novo para 2027.
