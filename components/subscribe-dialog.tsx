@@ -4,7 +4,7 @@ import * as React from "react"
 import { Dialog } from "@base-ui/react/dialog"
 import { RiArrowRightSLine, RiCloseLine } from "@remixicon/react"
 
-import { PrismaIcon } from "@/components/prisma-icon"
+import { BrandIcon } from "@/components/brand-icon"
 import { SubscribeForm } from "@/components/subscribe-form"
 import { Wordmark } from "@/components/wordmark"
 import { Button } from "@/components/ui/button"
@@ -53,8 +53,8 @@ function SubscribeDialog({
       <Dialog.Portal>
         {/* A tela inteira, no mar: o convite toma a página em vez de flutuar
             numa caixa sobre ela, e não há fundo borrado porque não sobra
-            página à vista. `dark navy` pinta o azul e o texto marfim nos dois
-            temas, como a barra e o rodapé; a `sea-texture` traz as linhas da
+            página à vista. `dark navy` pinta o azul e o texto em giz nos dois
+            temas, como o rodapé; a `sea-texture` traz as linhas da
             gravura subindo do pé da tela. A rolagem fica no Popup, para que um
             celular deitado role o convite em vez de cortá-lo.
 
@@ -80,13 +80,13 @@ function SubscribeDialog({
             {/* `m-auto` centra na vertical quando cabe e deixa rolar do topo
               quando não cabe — `justify-center` cortaria o alto. */}
             <div className="m-auto flex w-full max-w-md flex-col items-center px-5 py-20 text-center">
-              <PrismaIcon bare className="size-14 sm:size-16" />
+              <BrandIcon className="h-9 sm:h-10" />
 
               {/* O nome da publicação no logotipo, como a capa de uma
                   revista. Para o leitor de tela o título diz o que a tela é. */}
-              <Dialog.Title className="mt-8 text-6xl leading-none font-normal sm:text-7xl">
-                <span className="sr-only">Assine a </span>
-                <Wordmark />
+              <Dialog.Title className="mt-8 text-[clamp(3.75rem,20vw,6.25rem)] font-normal">
+                <span className="sr-only">Assine o </span>
+                <Wordmark stacked />
               </Dialog.Title>
 
               <Dialog.Description className="mt-5 font-heading text-lg text-pretty text-muted-foreground italic sm:text-xl">

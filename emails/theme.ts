@@ -4,16 +4,17 @@
  * Mail clients are years behind the browser: no oklch, no custom properties,
  * no media queries worth relying on. These are the light-theme tokens from
  * `app/globals.css` converted once, so the letter that lands in an inbox is
- * the same blue-black ink on cream paper as the site. Keep them in step by hand.
+ * the same graphite on chalk as the site. Keep them in step by hand.
  */
 export const email = {
-  background: "#f5f1e8", // --background
-  paper: "#f9f7f2", // --card
-  foreground: "#0e1624", // --foreground, a tinta azul-preta
-  muted: "#575e6a", // --muted-foreground
-  secondary: "#eae6dc", // --secondary
-  border: "#ded7c5", // --border
-  accent: "#32589d", // --accent, o azul-mar
+  background: "#f1f0ec", // --background
+  paper: "#f9f8f6", // --card
+  foreground: "#1c1d1f", // --foreground, o grafite
+  muted: "#56585b", // --muted-foreground
+  secondary: "#e4e3de", // --secondary
+  border: "#d2d1cc", // --border
+  accent: "#0f3880", // --accent
+  navy: "#071d44", // .navy, o azul da marca
 } as const
 
 /** Georgia is the only high-contrast serif that is safe everywhere. */

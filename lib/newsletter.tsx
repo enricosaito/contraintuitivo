@@ -203,7 +203,7 @@ function welcomeText(saida: string | null): string {
   const linhas = [
     "Bem-vindo, leitor!",
     "",
-    "Você está recebendo isso porque acaba de assinar a PRISMA.",
+    "Você está recebendo isso porque acaba de assinar o Contraintuitivo.",
     "",
     "Como um assinante gratuito você vai receber 1 carta por semana.",
     "",
@@ -228,7 +228,7 @@ function welcomeText(saida: string | null): string {
     "—",
     site.signature,
     "",
-    `Você recebeu este e-mail porque assinou a ${site.signature} em ${site.url}.`,
+    `Você recebeu este e-mail porque assinou o ${site.signature} em ${site.url}.`,
   ]
 
   if (saida) linhas.push(`Para sair da lista: ${saida}`)

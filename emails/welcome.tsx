@@ -16,7 +16,6 @@ import {
 
 import { email as c, mono, sans, serif } from "@/emails/theme"
 import { site } from "@/lib/site"
-import { SPECTRUM } from "@/lib/spectrum"
 
 /**
  * As cartas que o e-mail de boas-vindas indica.
@@ -28,7 +27,8 @@ import { SPECTRUM } from "@/lib/spectrum"
 export const FAVORITAS = [
   {
     slug: "voce-precisa-ser-um-louco-para-comecar",
-    titulo: "Tudo que precisava ser dito já foi dito, mas ninguém estava ouvindo",
+    titulo:
+      "Tudo que precisava ser dito já foi dito, mas ninguém estava ouvindo",
   },
 ] as const
 
@@ -54,20 +54,16 @@ function WelcomeEmail({
           ela o cliente mostra as primeiras palavras do corpo, que aqui
           seriam o wordmark solto. */}
       <Preview>
-        Você está recebendo isso porque você acabou de assinar a PRISMA.
+        Você está recebendo isso porque você acabou de assinar o
+        Contraintuitivo.
       </Preview>
       <Body style={body}>
         <Container style={container}>
-          {/* The dispersed spectrum, as a rule. Five cells of a table is the
-              only gradient a mail client can be trusted with — and each one
-              needs a character in it, or Outlook collapses an empty cell to
-              nothing whatever its height says. */}
+          {/* A navy rule across the top. A table cell rather than a border,
+              and with a character in it, or Outlook collapses an empty cell
+              to nothing whatever its height says. */}
           <Row>
-            {SPECTRUM.map((band) => (
-              <Column key={band} style={{ ...bandCell, backgroundColor: band }}>
-                &nbsp;
-              </Column>
-            ))}
+            <Column style={bandCell}>&nbsp;</Column>
           </Row>
           {/* A spacer row, not a margin: the Word engine behind Outlook drops
               margins on tables. */}
@@ -83,10 +79,10 @@ function WelcomeEmail({
                 Largura e altura em atributo, não em CSS: o Outlook ignora o
                 CSS e, sem os atributos, mostra a imagem no tamanho real. */}
             <Img
-              src={`${url}/brand/prisma-selo-email.png`}
+              src={`${url}/brand/contraintuitivo-selo-email.png`}
               width="48"
               height="48"
-              alt="PRISMA"
+              alt="Contraintuitivo"
               style={selo}
             />
             {/* O wordmark em texto saiu: o selo acima já identifica, e o nome
@@ -97,7 +93,8 @@ function WelcomeEmail({
             </Heading>
 
             <Text style={paragraph}>
-              Você está recebendo isso porque acaba de assinar a PRISMA.
+              Você está recebendo isso porque acaba de assinar o
+              Contraintuitivo.
             </Text>
 
             <Text style={paragraph}>
@@ -147,7 +144,7 @@ function WelcomeEmail({
 
           <Section style={footer}>
             <Text style={footerText}>
-              Você recebeu este e-mail porque assinou a {site.signature} em{" "}
+              Você recebeu este e-mail porque assinou o {site.signature} em{" "}
               <Link href={url} style={footerLink}>
                 {url.replace(/^https?:\/\//, "")}
               </Link>
@@ -170,6 +167,7 @@ function WelcomeEmail({
 }
 
 const bandCell: React.CSSProperties = {
+  backgroundColor: c.navy,
   height: 3,
   fontSize: 1,
   lineHeight: "3px",
@@ -220,7 +218,7 @@ const heading: React.CSSProperties = {
 const paragraph: React.CSSProperties = {
   fontSize: 16,
   lineHeight: "1.7",
-  color: "#323843",
+  color: "#36383b",
   margin: "0 0 16px",
 }
 

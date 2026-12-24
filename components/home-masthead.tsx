@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { RiLockLine } from "@remixicon/react"
 
-import { PrismaIcon } from "@/components/prisma-icon"
+import { BrandIcon } from "@/components/brand-icon"
 import { SeaEdge } from "@/components/sea-edge"
 import { SubscribeDialog } from "@/components/subscribe-dialog"
 import { Wordmark } from "@/components/wordmark"
@@ -30,17 +30,17 @@ const LINK =
  * Aqui ele rola com a página, e a barra compacta só aparece quando ele sai de
  * vista (ver site-header.tsx).
  *
- * No azul mais fundo, o mesmo das Publicações logo abaixo no tema escuro,
- * nos dois temas; termina em onda, no mesmo azul.
+ * No grafite fundo, o mesmo das Publicações logo abaixo no tema escuro,
+ * nos dois temas; termina em onda, no mesmo tom.
  */
 function HomeMasthead({ latest }: { latest?: LetterMeta }) {
   return (
     <div id={MASTHEAD_ID} className="relative">
       <div className="dark bg-background text-foreground">
-        {/* A faixa de serviço: a carta mais recente à esquerda, a pena no
-            meio, a assinatura à direita. Sem a data de hoje, como no jornal: a
+        {/* A faixa de serviço: a carta mais recente à esquerda, o
+            símbolo no meio, a assinatura à direita. Sem a data de hoje, como no jornal: a
             página é gerada no build, e a data envelheceria até o próximo.
-            `1fr auto 1fr` centra a pena seja qual for a largura dos lados. */}
+            `1fr auto 1fr` centra o símbolo seja qual for a largura dos lados. */}
         <div className="border-b border-border">
           <div
             className={cn(
@@ -70,10 +70,7 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
             ) : (
               <span />
             )}
-            <PrismaIcon
-              bare
-              className="size-5 text-muted-foreground sm:size-6"
-            />
+            <BrandIcon className="h-4 text-foreground sm:h-[1.125rem]" />
             <SubscribeDialog
               className={cn(LINK, "justify-self-end text-right uppercase")}
             >
@@ -86,9 +83,12 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
           {/* O h1 da home é a lista de publicações, abaixo; o nome aqui é a
               marca, não o título da página. */}
           <p className="leading-none">
-            <Wordmark className="block text-[clamp(4rem,19vw,9.5rem)] leading-[0.9] tracking-normal" />
+            <Wordmark
+              stacked
+              className="text-[clamp(4rem,21.5vw,9.25rem)] tracking-normal"
+            />
           </p>
-          <p className="mt-4 max-w-[34ch] font-heading text-base text-pretty text-muted-foreground italic sm:mt-5 sm:max-w-[46ch] sm:text-lg">
+          <p className="mt-5 max-w-[34ch] font-heading text-base text-pretty text-muted-foreground italic sm:mt-7 sm:max-w-[46ch] sm:text-lg">
             {site.descriptor}
           </p>
 
@@ -131,7 +131,11 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
           </nav>
         </div>
       </div>
-      <SeaEdge flip deep className="absolute inset-x-0 top-full -mt-px" />
+      <SeaEdge
+        flip
+        tone="deep"
+        className="absolute inset-x-0 top-full -mt-px"
+      />
     </div>
   )
 }

@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { RiArrowRightLine } from "@remixicon/react"
 
-import { BrushStroke } from "@/components/brush-stroke"
 import { LetterCover } from "@/components/letter-cover"
 import { TiltCard } from "@/components/tilt-card"
 import { formatDate, formatDateShort, formatIssue } from "@/lib/letters/format"
@@ -130,9 +129,8 @@ function LetterCard({ letter }: { letter: LetterMeta }) {
           <h3 className="mt-3 font-heading text-xl leading-snug font-medium text-pretty">
             <Link href={`/cartas/${letter.slug}`} className="outline-none">
               <span className="absolute inset-0" />
-              <span className="relative isolate block">
-                {letter.title}
-                <BrushStroke />
+              <span className="relative -mx-[0.14em] block">
+                <span className="title-sweep">{letter.title}</span>
               </span>
             </Link>
           </h3>
@@ -267,9 +265,8 @@ function LetterListItem({
                 : "text-xl leading-[1.2] sm:text-[1.875rem]"
             )}
           >
-            <span className="relative isolate block">
-              {letter.title}
-              <BrushStroke />
+            <span className="-mx-[0.14em] block">
+              <span className="title-sweep">{letter.title}</span>
             </span>
           </h3>
           <p

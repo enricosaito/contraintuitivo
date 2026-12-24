@@ -1,6 +1,10 @@
 import type { Metadata } from "next"
-import { Archivo, Literata, Source_Serif_4 } from "next/font/google"
-import localFont from "next/font/local"
+import {
+  Archivo,
+  Literata,
+  Instrument_Serif,
+  Source_Serif_4,
+} from "next/font/google"
 
 import "./globals.css"
 import { Analytics } from "@vercel/analytics/next"
@@ -31,14 +35,13 @@ const fontHeading = Source_Serif_4({
   variable: "--font-heading",
 })
 
-// Display face for the wordmark. Mermaid1001.ttf is still in public/fonts if
-// this needs to go back; it sits 0.09em high in a flex row and wants the
-// optical nudge documented in components/wordmark.tsx, which "against" does
-// not.
-const fontDisplay = localFont({
-  src: "../public/fonts/against regular.otf",
+// Display face for the wordmark, and only it. Narrow and tall, so a 15-letter
+// name can be set large, and plain next to the ornate AV symbol, which is drawn
+// from "against regular" (still in public/fonts as the symbol's source).
+const fontDisplay = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
   variable: "--font-display",
-  display: "swap",
 })
 
 // Body copy. Literata was drawn for reading on screen, which is the whole job
@@ -76,7 +79,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   // O título dos cartões de compartilhamento carrega a assinatura, igual ao
-  // título da aba. Antes era só "PRISMA": quem recebia o link no WhatsApp via
+  // título da aba. Antes era só o nome: quem recebia o link no WhatsApp via
   // o nome pelado, sem nada que dissesse o que a publicação é.
   openGraph: {
     type: "website",
