@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import {
   Archivo,
   Literata,
-  Instrument_Serif,
   Source_Serif_4,
+  Young_Serif,
 } from "next/font/google"
 
 import "./globals.css"
@@ -35,10 +35,10 @@ const fontHeading = Source_Serif_4({
   variable: "--font-heading",
 })
 
-// Display face for the wordmark, and only it. Narrow and tall, so a 15-letter
-// name can be set large, and plain next to the ornate AV symbol, which is drawn
-// from "against regular" (still in public/fonts as the symbol's source).
-const fontDisplay = Instrument_Serif({
+// Display face for the wordmark, and only it. One sturdy weight, with no
+// hairlines to vanish where INTUITIVO is cut out of a light block. The AV
+// symbol is drawn from "against regular" (still in public/fonts as its source).
+const fontDisplay = Young_Serif({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-display",

@@ -115,7 +115,6 @@ function SiteHeader() {
         // blur), mas o conteúdo passando por baixo sujava a barra.
         "bg-background",
         // Um filete embaixo, para a barra se separar da página no tema escuro.
-        // Já terminou numa onda; a onda agora é só do fim da página.
         "border-b border-border",
         "transition-transform duration-200 ease-snappy",
         // No mobile, só numa carta. Fora dela a barra fica parada no celular:
@@ -151,18 +150,19 @@ function SiteHeader() {
 
           - Mobile: o símbolo e o nome em duas linhas num bloco só, à
             esquerda, e os controles à direita. Uma linha flex.
-          - Desktop: o símbolo à esquerda, o nome numa linha no centro e os
+          - Desktop: o símbolo à esquerda, o nome no centro e os
             controles à direita, num grid `1fr auto 1fr`, que centra o nome
             seja qual for a largura dos lados.
 
           `display: none` tira do fluxo o que não é da faixa.
 
-          São 15 letras, então o corpo do nome (`--name`) segue a largura que
-          sobra. No mobile o bloco mede ~5.9× o corpo e o resto da linha soma
-          ~190px. No desktop, numa linha, o nome mede 6.7× o corpo, e as
-          margens, os vãos e o lado dos controles, contado duas vezes porque o
-          nome é centrado, somam ~450px. `--btn` é a altura dos botões. */}
-      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-5 [--btn:32px] [--name:clamp(20px,calc((100vw-190px)/5.9),27px)] sm:grid sm:h-20 sm:grid-cols-[1fr_auto_1fr] sm:px-8 sm:[--btn:40px] sm:[--name:clamp(27px,calc((100vw-450px)/6.8),50px)]">
+          São 15 letras, então o nome segue a largura que sobra. Até o md ele
+          vai empilhado, medido em `--name`: no mobile o bloco com o símbolo
+          mede ~5.9× isso e o resto da linha soma ~190px. Do md em diante vai
+          numa linha, até a largura em que o bloco de INTUITIVO tem a altura
+          dos botões; as margens, os vãos e o lado dos controles, contado duas
+          vezes porque o nome é centrado, somam ~450px. `--btn` é a altura dos botões. */}
+      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-5 [--btn:32px] [--name:clamp(20px,calc((100vw-190px)/5.9),27px)] sm:grid sm:h-20 sm:grid-cols-[1fr_auto_1fr] sm:px-8 sm:[--btn:40px] sm:[--name:36px]">
         {/* Só no desktop; no mobile o símbolo vai junto do nome. */}
         <Link
           href="/"
@@ -182,8 +182,8 @@ function SiteHeader() {
           className="flex shrink-0 items-center gap-[calc(var(--name)*0.45)] rounded-sm text-[length:var(--name)] text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:justify-self-center"
         >
           <BrandIcon className="h-[1.15em] sm:hidden" />
-          <Wordmark stacked className="tracking-normal sm:hidden" />
-          <Wordmark className="hidden leading-none tracking-normal sm:inline" />
+          <Wordmark stacked className="w-[3.75em] md:hidden" />
+          <Wordmark className="hidden w-[min(calc(100vw-450px),394px)] md:block" />
         </Link>
 
         {/* Um <div> e não um <nav>: o que fica aqui é um controle de tema e um

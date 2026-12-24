@@ -4,19 +4,14 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Grafite sobre giz, com o azul Midnight Navy só de acento.
+  /* Grafite e giz, e nenhuma outra cor: a identidade é o claro contra o
+     escuro, como no nome. A cor do site vem das capas e das imagens.
 
      - Tinta: grafite, #1c1d1f. Neutra, com um fio de frio.
-     - Papel: giz, #f1f0ec. Branco quebrado, bem menos amarelo que o marfim
-       de antes, que era par do azul e ao lado do grafite lia como bege.
-     - Acento: o marinho. Aqui um tom acima do #071D44 da marca, porque num
-       link ou numa seta o marinho puro não se distingue do grafite. No
-       escuro ele sumiria no fundo, e o acento é o mesmo matiz, claro.
-     - O marinho cheio, #071D44, aparece como superfície num lugar só: o mar
-       do fim da página, onde está o convite, e a tela de assinar, que é o
-       mesmo convite. Ver `.navy`, abaixo.
+     - Papel: giz, #f1f0ec. Branco quebrado, sem puxar para o bege.
      - Escuro: grafite fundo, #151618. Um degrau acima dele, `.graphite`
-       separa a barra. */
+       separa a barra.
+     - Acento: a própria tinta. Um link se marca pelo sublinhado. */
   --background: oklch(0.955 0.005 95);
   --foreground: oklch(0.23 0.004 260);
   --card: oklch(0.98 0.003 95);
@@ -29,12 +24,12 @@
   --secondary-foreground: oklch(0.23 0.004 260);
   --muted: oklch(0.915 0.006 95);
   --muted-foreground: oklch(0.46 0.006 260);
-  --accent: oklch(0.36 0.13 261);
+  --accent: oklch(0.23 0.004 260);
   --accent-foreground: oklch(0.955 0.005 95);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.86 0.007 95);
   --input: oklch(0.86 0.007 95);
-  --ring: oklch(0.36 0.13 261);
+  --ring: oklch(0.23 0.004 260);
   --chart-1: oklch(0.6804 0.0786 69.79);
   --chart-2: oklch(0.8799 0.0254 89.23);
   --chart-3: oklch(0.48 0.022 261);
@@ -48,7 +43,7 @@
   --sidebar-accent: oklch(0.915 0.006 95);
   --sidebar-accent-foreground: oklch(0.23 0.004 260);
   --sidebar-border: oklch(0.86 0.007 95);
-  --sidebar-ring: oklch(0.36 0.13 261);
+  --sidebar-ring: oklch(0.23 0.004 260);
 
   /* O arco-íris do botão, e só dele.
 
@@ -74,12 +69,12 @@
   --secondary-foreground: oklch(0.955 0.005 95);
   --muted: oklch(0.28 0.004 260);
   --muted-foreground: oklch(0.77 0.006 95);
-  --accent: oklch(0.76 0.08 258);
+  --accent: oklch(0.955 0.005 95);
   --accent-foreground: oklch(0.2 0.004 260);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(0.955 0.005 95 / 14%);
   --input: oklch(0.955 0.005 95 / 20%);
-  --ring: oklch(0.76 0.08 258);
+  --ring: oklch(0.955 0.005 95);
   --chart-1: oklch(0.7404 0.0786 69.79);
   --chart-2: oklch(0.8799 0.0254 89.23);
   --chart-3: oklch(0.7089 0.0141 89.23);
@@ -92,11 +87,11 @@
   --sidebar-accent: oklch(0.28 0.004 260);
   --sidebar-accent-foreground: oklch(0.955 0.005 95);
   --sidebar-border: oklch(0.955 0.005 95 / 14%);
-  --sidebar-ring: oklch(0.76 0.08 258);
+  --sidebar-ring: oklch(0.955 0.005 95);
 }
 
-/* O grafite um degrau acima do fundo escuro. Vai junto de `dark`, como o
-   `.navy`: a barra, igual nos dois temas. */
+/* O grafite um degrau acima do fundo escuro. Vai junto de `dark`:
+   a barra, igual nos dois temas. */
 .graphite {
   --background: oklch(0.255 0.005 260);
   --primary-foreground: oklch(0.255 0.005 260);
@@ -107,79 +102,14 @@
   --muted: oklch(0.32 0.005 260);
 }
 
-/* O azul Midnight Navy, #071D44 = oklch(0.2404 0.0789 260.7), o acento.
-
-   Não é um tema: como superfície ele aparece só onde a classe vai junto de
-   `dark`, que é o mar do fim da página (o convite da home e o rodapé) e a
-   tela de assinar. Igual nos dois temas. O `dark` traz o texto em giz e a
-   variante `dark:`; este bloco, que vem depois e por isso vence, troca só as
-   superfícies. Os degraus (card, secondary, muted) sobem no mesmo matiz, com
-   o croma cedendo um pouco a cada um para não virar azul-royal. */
-.navy {
-  --background: oklch(0.2404 0.0789 260.7);
-  --primary-foreground: oklch(0.2404 0.0789 260.7);
-  --accent-foreground: oklch(0.2404 0.0789 260.7);
-  --card: oklch(0.28 0.073 260.7);
-  --popover: oklch(0.28 0.073 260.7);
-  --secondary: oklch(0.32 0.067 260.7);
-  --muted: oklch(0.32 0.067 260.7);
-}
-
-/* A onda da linha d'água (components/sea-edge.tsx). Período fixo de 240px.
-
-   Já foi uma senoide baixa e regular — um mar calmo, o oposto do "mar de
-   problemas" do lema. Agora é ondulação de verdade: duas cristas de alturas
-   diferentes por período, sem chegar a virar desenho de onda. Cada período
-   começa e termina na mesma altura e com a curva na horizontal, então a
-   repetição não deixa emenda. A máscara pinta o fundo do elemento só abaixo
-   da curva. */
-.sea-edge {
-  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V9C20 9 30 3 60 4S100 11 130 10S175 1 205 3S230 9 240 9V16Z'/%3E%3C/svg%3E");
-  -webkit-mask: var(--wave) repeat-x 0 100% / 240px 100%;
-  mask: var(--wave) repeat-x 0 100% / 240px 100%;
-  /* Com zoom fracionado (o 125% do Windows) o pé da máscara vazava um fio no
-     topo. As cristas ficam bem abaixo desse pixel. */
-  clip-path: inset(1px 0 0);
-}
-
-/* O fundo do mar: linhas onduladas paralelas, como o mar das gravuras das
-   capas, em creme a 9% sobre o azul. Textura, não ilustração — some à
-   distância e aparece só de perto.
-
-   Num pseudo-elemento para que a máscara não apague o conteúdo. Por padrão
-   as linhas surgem aos poucos de cima para baixo (mais fundo, mais denso);
-   `--sea-mask: none` as deixa cheias desde o topo, que é como a home usa,
-   para o mar já estar presente atrás do lema. `isolation` prende o
-   `z-index: -1` dentro do bloco: as linhas ficam acima do fundo azul e
-   abaixo do texto. */
-.sea-texture {
-  position: relative;
-  isolation: isolate;
-}
-.sea-texture::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='18' fill='none' stroke='%23c5d0df' stroke-opacity='0.09'%3E%3Cpath d='M0 5Q24 1 48 5T96 5'/%3E%3Cpath d='M-48 14Q-24 10 0 14T48 14T96 14T144 14'/%3E%3C/svg%3E");
-  -webkit-mask-image: var(
-    --sea-mask,
-    linear-gradient(to bottom, transparent, black 70%)
-  );
-  mask-image: var(
-    --sea-mask,
-    linear-gradient(to bottom, transparent, black 70%)
-  );
-}
-
-/* O título de uma carta no hover do item: uma faixa marinho atravessa cada
-   linha da direita para a esquerda, contra o sentido da leitura, e a letra
-   vira giz por onde ela passa. Substituiu a pincelada.
+/* O título de uma carta no hover do item: uma faixa na cor da tinta
+   atravessa cada linha da direita para a esquerda, contra o sentido da
+   leitura, e a letra vira papel por onde ela passa: o título se inverte como
+   o INTUITIVO do nome.
 
    Duas camadas do mesmo degradê, metade depois e metade antes, que correm
-   juntas: a de cima recortada no texto (giz | tinta), a de baixo na caixa
-   (marinho | nada). Por isso a cor da letra troca exatamente na borda da
+   juntas: a de cima recortada no texto (papel | tinta), a de baixo na caixa
+   (tinta | nada). Por isso a cor da letra troca exatamente na borda da
    faixa, e não toda de uma vez. Os 202% deixam essa borda fora da caixa no
    repouso, onde ela vazava um fio. `clone` dá a cada linha a própria faixa.
 
@@ -190,8 +120,8 @@
    título comum. */
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .title-sweep {
-    --sweep-ink: oklch(0.955 0.005 95);
-    --sweep-band: oklch(0.3 0.105 261);
+    --sweep-ink: var(--background);
+    --sweep-band: var(--foreground);
     padding-inline: 0.14em;
     color: transparent;
     -webkit-box-decoration-break: clone;

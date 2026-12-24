@@ -2,18 +2,23 @@ import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 /**
- * CONTRA over INTUITIVO, or the whole name on one line, in the display face.
+ * CONTRA em letra clara e INTUITIVO vazado num bloco: a segunda palavra vai
+ * contra a primeira.
  *
- * At 15 letters the name on one line is small wherever the width is tight, so
- * the masthead, the subscribe screen and the phone bar stack it. CONTRA is
- * then set 1.275x larger, which makes both lines the same width: the ratio is
- * INTUITIVO's advance over CONTRA's in Instrument Serif (3724 and 2921 per
- * 1000), measured with canvas `measureText`. The font size on `className` is
- * INTUITIVO's, and the 0.8 leading leaves about 0.1em between the two rows of
- * capitals. Re-measure both if the display face changes.
+ * Empilhado (`stacked`), as duas linhas têm a mesma largura, a do bloco. Numa
+ * linha só, para a barra do desktop, têm o mesmo corpo.
  *
- * The stacked lines are hidden from assistive tech, which would read two
- * words; the name is there once, whole.
+ * É um SVG com texto, e não dois spans, para que o encaixe não dependa das
+ * métricas de linha da fonte: tudo está na unidade do viewBox e cresce junto.
+ * Dê a largura por classe; a altura acompanha. O bloco é `currentColor` e a
+ * palavra dentro dele é o fundo da superfície em volta, então funciona sobre
+ * qualquer uma.
+ *
+ * Os números vêm da tinta da Young Serif, medida com `measureText` a 1000px:
+ * CONTRA avança 4809 e pinta de 31 a 4804; INTUITIVO avança 6007 e pinta de 31
+ * a 5982; as maiúsculas têm 750 de altura. Se a fonte mudar, meça de novo. O
+ * `textLength` é o avanço no corpo usado: segura a largura enquanto a fonte
+ * carrega.
  */
 function Wordmark({
   stacked,
@@ -22,26 +27,53 @@ function Wordmark({
   stacked?: boolean
   className?: string
 }) {
-  if (!stacked)
-    return (
-      <span className={cn("font-display", className)}>{site.wordmark}</span>
-    )
-
   return (
-    <span
-      className={cn(
-        "inline-block text-center font-display whitespace-nowrap",
-        className
-      )}
-    >
+    <>
       <span className="sr-only">{site.name}</span>
-      <span aria-hidden className="block text-[1.275em] leading-[0.8]">
-        CONTRA
-      </span>
-      <span aria-hidden className="block leading-[0.8]">
-        INTUITIVO
-      </span>
-    </span>
+      {stacked ? (
+        <svg
+          aria-hidden
+          viewBox="0 0 1000 381"
+          fill="currentColor"
+          className={cn("block h-auto font-display", className)}
+        >
+          <text x="-6.5" y="160.5" fontSize="209.5" textLength="1007.5">
+            CONTRA
+          </text>
+          <rect y="191" width="1000" height="190" />
+          <text
+            x="35.2"
+            y="344"
+            fontSize="154.6"
+            textLength="928.7"
+            className="fill-background"
+          >
+            INTUITIVO
+          </text>
+        </svg>
+      ) : (
+        <svg
+          aria-hidden
+          viewBox="0 0 1132 115"
+          fill="currentColor"
+          className={cn("block h-auto font-display", className)}
+        >
+          <text x="-3.1" y="95" fontSize="100" textLength="480.9">
+            CONTRA
+          </text>
+          <rect x="493" width="639" height="115" />
+          <text
+            x="511.9"
+            y="95"
+            fontSize="100"
+            textLength="600.7"
+            className="fill-background"
+          >
+            INTUITIVO
+          </text>
+        </svg>
+      )}
+    </>
   )
 }
 

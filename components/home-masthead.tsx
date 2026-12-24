@@ -81,11 +81,8 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
         <div className="mx-auto flex max-w-5xl flex-col items-center px-5 pt-10 pb-8 text-center sm:px-8 sm:pt-14 sm:pb-10">
           {/* O h1 da home é a lista de publicações, abaixo; o nome aqui é a
               marca, não o título da página. */}
-          <p className="leading-none">
-            <Wordmark
-              stacked
-              className="text-[clamp(4rem,21.5vw,9.25rem)] tracking-normal"
-            />
+          <p>
+            <Wordmark stacked className="w-[clamp(15rem,80vw,34.5rem)]" />
           </p>
           <p className="mt-5 max-w-[34ch] font-heading text-base text-pretty text-muted-foreground italic sm:mt-7 sm:max-w-[46ch] sm:text-lg">
             {site.descriptor}

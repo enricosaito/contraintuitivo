@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils"
 
 /**
- * Accent words in headings: italic, in the sea-blue accent, and still.
+ * Accent words in headings: italic, and still.
  *
  * This used to be an AnimatedGradientText sweeping through the spectrum. A
  * word that keeps moving reads as playful, which is the opposite of what the
