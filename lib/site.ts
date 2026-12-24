@@ -4,8 +4,8 @@ export const site = {
   // Alimenta o título padrão das páginas, montado em app/(site)/layout.tsx.
   // Por morar aqui e não lá, trocar esta linha troca o título em todo lugar
   // que o derive.
-  // É o lema, abaixo: um só bordão para a marca.
-  tagline: "Aponte contra um mar de problemas",
+  // Já foi o lema, abaixo.
+  tagline: "Newsletter",
   description:
     "Contraintuitivo é uma carta semanal onde nos aprofundamos sobre cultura, filosofia, tecnologia e arte — e o que acontece quando essas quatro coisas se atravessam.",
   signature: "Contraintuitivo",
@@ -14,8 +14,6 @@ export const site = {
   // "arms" — então não é citação e não leva crédito, e não deve ser
   // "corrigida" para uma tradução do Shakespeare.
   motto: "Aponte contra um mar de problemas",
-  // A linha sob o nome no masthead da home, nas palavras do autor.
-  descriptor: "Uma curadoria de filosofia, literatura, arte e tecnologia.",
   // The canonical host, with the `www.` — the apex 308s here, and this feeds
   // `metadataBase`, and the OG tags.
   url: "https://www.contraintuitivo.com.br",

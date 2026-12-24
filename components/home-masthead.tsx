@@ -6,7 +6,6 @@ import { SubscribeDialog } from "@/components/subscribe-dialog"
 import { Wordmark } from "@/components/wordmark"
 import { formatDate, formatDateShort, formatIssue } from "@/lib/letters/format"
 import type { LetterMeta } from "@/lib/letters/types"
-import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 /** O id que a barra observa para saber se o masthead ainda está à vista. */
@@ -83,9 +82,6 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
               marca, não o título da página. */}
           <p>
             <Wordmark stacked className="w-[clamp(15rem,80vw,34.5rem)]" />
-          </p>
-          <p className="mt-5 max-w-[34ch] font-heading text-base text-pretty text-muted-foreground italic sm:mt-7 sm:max-w-[46ch] sm:text-lg">
-            {site.descriptor}
           </p>
 
           {/* Cinco destinos. Biblioteca (literatura e não ficção) e Galeria
