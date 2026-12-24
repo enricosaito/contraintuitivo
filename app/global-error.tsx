@@ -104,7 +104,7 @@ export default function GlobalError({
               fontWeight: 500,
               color: "inherit",
               textDecoration: "underline",
-              textDecorationColor: "#0f3880",
+              textDecorationColor: "currentColor",
               textUnderlineOffset: "4px",
             }}
           >

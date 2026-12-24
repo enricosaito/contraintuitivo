@@ -3,7 +3,6 @@ import Image, { type StaticImageData } from "next/image"
 
 import { HomeMasthead } from "@/components/home-masthead"
 import { LetterListItem } from "@/components/letter-card"
-import { SeaEdge } from "@/components/sea-edge"
 import { SubscribeForm } from "@/components/subscribe-form"
 import { getPublishedLetters } from "@/lib/letters/source"
 import { jsonLdHtml, websiteJsonLd } from "@/lib/seo"
@@ -68,31 +67,20 @@ export default function Page() {
           Sem painel: encaixotado, o convite lia como anúncio deixado na
           página.
 
-          Depois do Por quê?, com o rodapé, é uma faixa marinho só, nos dois
-          temas. A única onda da página é a que entra nela; o rodapé, ao ver
-          que está na home, não desenha a dele.
-
-          Duas faixas: o Por quê?, liso, e o lema da publicação com o navio e
-          o convite, perto do rodapé — a gravura enfrentando o mar que o lema
-          nomeia. As linhas da gravura só nela, cheias (`--sea-mask: none`),
-          e seguem assim pelo rodapé.
+          Tudo no fundo da página, nos dois temas: o Por quê? e, depois dele,
+          o lema da publicação com o navio e o convite, perto do rodapé — a
+          gravura enfrentando o mar que o lema nomeia.
 
           Já houve um lema antes do Por quê?, "Resgate a infinita beleza
           escondida em sua vida". Saiu para virar carta um dia; a gravura
           dele segue guardada em public/brand/beleza.png.
 
-          `relative z-10` na última faixa porque o rodapé logo abaixo é
-          posicionado (por causa da textura) e, vindo depois, pintava por cima
-          do fim dela — comia a borda de baixo do campo e o brilho do botão. O
-          `pb-4` tira o formulário de cima da junta.
-
-          As gravuras são brancas sobre transparente, recoloridas para o
-          claro do texto, e por isso só funcionam sobre fundo escuro; são
-          decorativas, então `alt=""`. */}
+          As gravuras são claras sobre transparente. No tema claro o
+          `invert` as passa para a tinta e o `grayscale` tira o azulado que sobra. São decorativas, então `alt=""`. */}
       {/* Por quê?, o destino do "Sobre nós" do masthead. No fundo da
-          página, nos dois temas: o filete do título já o separa das cartas. Duas colunas e não uma grade de cards: as cartas acima já
-          são uma lista. */}
-      <section id="sobre" className="relative py-20 sm:py-28">
+          página, o filete do título já o separa das cartas. Duas colunas e não uma
+          grade de cards: as cartas acima já são uma lista. */}
+      <section id="sobre" className="py-20 sm:py-28">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <h2 className="font-label text-[0.7rem] font-semibold tracking-[0.22em] text-muted-foreground uppercase">
             Por quê?
@@ -123,14 +111,9 @@ export default function Page() {
             </div>
           </div>
         </div>
-        {/* O marinho sobe em onda, pousada no pé desta seção, sobre
-            o grafite dela. */}
-        <SeaEdge className="absolute inset-x-0 bottom-0" />
       </section>
 
-      {/* `relative z-10` e `-mb-px` ficam no último bloco, o que encosta no
-          rodapé (ver o comentário acima). */}
-      <section className="dark navy sea-texture relative z-10 -mb-px bg-background pt-20 pb-4 text-foreground [--sea-mask:none] sm:pt-28">
+      <section className="pt-4 pb-4 sm:pt-8">
         <Lema frase={site.motto} gravura={navio} convite />
       </section>
     </>
@@ -165,7 +148,7 @@ function Lema({
         src={gravura}
         alt=""
         sizes="(min-width: 1024px) 460px, (min-width: 768px) 45vw, 320px"
-        className="mx-auto h-auto w-full max-w-xs md:max-w-md"
+        className="mx-auto h-auto w-full max-w-xs grayscale invert md:max-w-md dark:grayscale-0 dark:invert-0"
       />
     </div>
   )

@@ -51,15 +51,13 @@ function SubscribeDialog({
       )}
 
       <Dialog.Portal>
-        {/* A tela inteira, no mar: o convite toma a página em vez de flutuar
-            numa caixa sobre ela, e não há fundo borrado porque não sobra
-            página à vista. `dark navy` pinta o azul e o texto em giz nos dois
-            temas, como o rodapé, mas liso: as linhas do mar são só do fim da
-            página. A rolagem fica no Popup, para que um celular deitado role
+        {/* A tela inteira, no fundo da página: o convite toma a página em vez
+            de flutuar numa caixa sobre ela, e não há fundo borrado porque não
+            sobra página à vista. Segue o tema. A rolagem fica no Popup, para que um celular deitado role
             o convite em vez de cortá-lo. */}
         <Dialog.Popup
           className={cn(
-            "dark navy fixed inset-0 z-50 overflow-y-auto bg-background text-foreground",
+            "fixed inset-0 z-50 overflow-y-auto bg-background text-foreground",
             "transition-opacity duration-300 ease-snappy",
             "data-ending-style:opacity-0 data-starting-style:opacity-0",
             "motion-reduce:transition-none"
@@ -80,9 +78,9 @@ function SubscribeDialog({
 
               {/* O nome da publicação no logotipo, como a capa de uma
                   revista. Para o leitor de tela o título diz o que a tela é. */}
-              <Dialog.Title className="mt-8 text-[clamp(3.75rem,20vw,6.25rem)] font-normal">
+              <Dialog.Title className="mt-8 font-normal">
                 <span className="sr-only">Assine o </span>
-                <Wordmark stacked />
+                <Wordmark stacked className="w-[min(74vw,23rem)]" />
               </Dialog.Title>
 
               <Dialog.Description className="mt-5 font-heading text-lg text-pretty text-muted-foreground italic sm:text-xl">
