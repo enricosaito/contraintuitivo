@@ -7,8 +7,8 @@ import { useEffect } from "react"
  * component — that is the convention, not a choice.
  *
  * The site is almost entirely prerendered, so the realistic way a reader lands
- * here is a transient failure in the subscribe form's route. `reset()` retries
- * the segment without a full page load, which is usually enough.
+ * here is a transient failure in the browser. `reset()` retries the segment
+ * without a full page load, which is usually enough.
  */
 export default function Error({
   error,
