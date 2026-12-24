@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils"
  * página só para digitar um e-mail cobrava uma navegação por um campo — e a
  * página ficava com três blocos de argumento em volta de um input.
  *
- * O texto é do autor, escrito para esta tela: o logotipo e o lema, com ponto
- * final. Não é o `site.description` e não deve ser trocado por ele: aquele
+ * O texto é do autor, escrito para esta tela: o logotipo e o convite, com
+ * ponto final. Não é o `site.description` e não deve ser trocado por ele: aquele
  * descreve a publicação; aqui a marca fala por si.
  *
  * O gatilho é o Button liso, sem o arco-íris: na barra ele fica sempre à
@@ -84,7 +84,7 @@ function SubscribeDialog({
               </Dialog.Title>
 
               <Dialog.Description className="mt-5 font-heading text-lg text-pretty text-muted-foreground italic sm:text-xl">
-                Aponte contra um mar de problemas.
+                Se arrisque a pensar diferente.
               </Dialog.Description>
 
               <SubscribeForm className="mt-10 w-full text-left" />

@@ -161,8 +161,7 @@ function Convite() {
         Junte-se a quem não se contenta com o óbvio.
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        Ideias para expandir sua maneira de ver o mundo, direto na sua caixa de
-        entrada
+        Ideias para ver o mundo de outro jeito.
       </p>
       <SubscribeForm className="mt-6" />
     </div>

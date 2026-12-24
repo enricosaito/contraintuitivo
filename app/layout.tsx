@@ -78,9 +78,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description: site.description,
-  // O título dos cartões de compartilhamento carrega a assinatura, igual ao
-  // título da aba. Antes era só o nome: quem recebia o link no WhatsApp via
-  // o nome pelado, sem nada que dissesse o que a publicação é.
+  // O título dos cartões de compartilhamento é igual ao da aba.
   openGraph: {
     type: "website",
     locale: "pt_BR",
