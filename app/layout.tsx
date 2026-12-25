@@ -89,6 +89,9 @@ export default function RootLayout({
       lang="pt-BR"
       suppressHydrationWarning
       className={cn(
+        // O escuro já vem no HTML: sem script, ou com o armazenamento do
+        // navegador bloqueado, o next-themes não chega a pôr a classe.
+        "dark",
         "antialiased",
         "font-sans",
         fontSans.variable,
