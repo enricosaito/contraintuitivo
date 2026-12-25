@@ -82,9 +82,8 @@ function Bar({ pathname }: { pathname: string }) {
         // a variante `dark:` casa com qualquer descendente de `.dark`; com a
         // classe aqui, tudo na barra resolve para os valores do escuro, e o
         // ThemeToggle só muda a página embaixo dela (e o próprio ícone).
-        // `graphite` sobe um degrau do fundo escuro, para a barra se separar
-        // da página no tema escuro.
-        "dark graphite",
+        // O fundo é o mesmo do masthead da home.
+        "dark",
         // Fundo sólido, a cor da página. Já foi vidro fosco (translúcido, com
         // blur), mas o conteúdo passando por baixo sujava a barra.
         "bg-background",

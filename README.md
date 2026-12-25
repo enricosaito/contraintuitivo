@@ -45,7 +45,6 @@ nunca o hex.
 | Texto                   | `--foreground`       | `#1c1d1f` | `#f1f0ec` |
 | Texto de apoio          | `--muted-foreground` | cinza     | cinza     |
 | Acento, foco (`--ring`) | `--accent`           | = texto   | = texto   |
-| Barra, igual nos dois   | `.dark.graphite`     | grafite   | grafite   |
 
 - **Sem cor de acento.** Um link se marca pelo sublinhado, não pela cor.
 - **Todas as seções no fundo da página.** O masthead da home e a barra são as

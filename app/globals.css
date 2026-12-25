@@ -9,8 +9,7 @@
 
      - Tinta: grafite, #1c1d1f. Neutra, com um fio de frio.
      - Papel: giz, #f1f0ec. Branco quebrado, sem puxar para o bege.
-     - Escuro: grafite fundo, #151618. Um degrau acima dele, `.graphite`
-       separa a barra.
+     - Escuro: grafite fundo, #151618.
      - Acento: a própria tinta. Um link se marca pelo sublinhado. */
   --background: oklch(0.955 0.005 95);
   --foreground: oklch(0.23 0.004 260);
@@ -88,18 +87,6 @@
   --sidebar-accent-foreground: oklch(0.955 0.005 95);
   --sidebar-border: oklch(0.955 0.005 95 / 14%);
   --sidebar-ring: oklch(0.955 0.005 95);
-}
-
-/* O grafite um degrau acima do fundo escuro. Vai junto de `dark`:
-   a barra, igual nos dois temas. */
-.graphite {
-  --background: oklch(0.255 0.005 260);
-  --primary-foreground: oklch(0.255 0.005 260);
-  --accent-foreground: oklch(0.255 0.005 260);
-  --card: oklch(0.29 0.005 260);
-  --popover: oklch(0.29 0.005 260);
-  --secondary: oklch(0.32 0.005 260);
-  --muted: oklch(0.32 0.005 260);
 }
 
 /* O título de uma carta no hover do item: uma faixa clara

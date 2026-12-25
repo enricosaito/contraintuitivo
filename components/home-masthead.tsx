@@ -3,7 +3,6 @@ import { RiLockLine } from "@remixicon/react"
 
 import { BrandIcon } from "@/components/brand-icon"
 import { SubscribeDialog } from "@/components/subscribe-dialog"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Wordmark } from "@/components/wordmark"
 import { formatDate, formatDateShort, formatIssue } from "@/lib/letters/format"
 import type { LetterMeta } from "@/lib/letters/types"
@@ -74,10 +73,7 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
           </div>
         </div>
 
-        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-5 pt-10 pb-8 text-center sm:px-8 sm:pt-14 sm:pb-10">
-          {/* No canto, sob a faixa: nela não cabe no celular. Sem moldura,
-              porque aqui não há botão ao lado para fazer par. */}
-          <ThemeToggle className="absolute top-1 right-3 size-8 border-0 sm:top-3 sm:right-6 [&_svg]:size-4 sm:[&_svg]:size-[18px]" />
+        <div className="mx-auto flex max-w-5xl flex-col items-center px-5 pt-10 pb-8 text-center sm:px-8 sm:pt-14 sm:pb-10">
           {/* O h1 da home é a lista de publicações, abaixo; o nome aqui é a
               marca, não o título da página. */}
           <p>
