@@ -3,13 +3,11 @@ import { RiLockLine } from "@remixicon/react"
 
 import { BrandIcon } from "@/components/brand-icon"
 import { SubscribeDialog } from "@/components/subscribe-dialog"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Wordmark } from "@/components/wordmark"
 import { formatDate, formatDateShort, formatIssue } from "@/lib/letters/format"
 import type { LetterMeta } from "@/lib/letters/types"
 import { cn } from "@/lib/utils"
-
-/** O id que a barra observa para saber se o masthead ainda está à vista. */
-export const MASTHEAD_ID = "masthead"
 
 /** Etiqueta: Archivo, caixa alta, pequena e espaçada — a voz das legendas. */
 const LABEL =
@@ -25,15 +23,14 @@ const LINK =
  *
  * Só na home. Nas cartas e no resto do site fica a barra compacta: um
  * masthead deste tamanho empurraria o título da carta para baixo da dobra.
- * Aqui ele rola com a página, e a barra compacta só aparece quando ele sai de
- * vista (ver site-header.tsx).
+ * Aqui ele rola com a página, sem barra nenhuma (ver site-header.tsx).
  *
  * No grafite fundo, o mesmo das Publicações logo abaixo no tema escuro,
  * nos dois temas.
  */
 function HomeMasthead({ latest }: { latest?: LetterMeta }) {
   return (
-    <div id={MASTHEAD_ID} className="relative">
+    <div className="relative">
       <div className="dark bg-background text-foreground">
         {/* A faixa de serviço: a carta mais recente à esquerda, o
             símbolo no meio, a assinatura à direita. Sem a data de hoje, como no jornal: a
@@ -68,7 +65,7 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
             ) : (
               <span />
             )}
-            <BrandIcon small className="h-4 text-foreground sm:h-[1.125rem]" />
+            <BrandIcon className="h-7 text-foreground sm:h-8" />
             <SubscribeDialog
               className={cn(LINK, "justify-self-end text-right uppercase")}
             >
@@ -77,7 +74,10 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
           </div>
         </div>
 
-        <div className="mx-auto flex max-w-5xl flex-col items-center px-5 pt-10 pb-8 text-center sm:px-8 sm:pt-14 sm:pb-10">
+        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-5 pt-10 pb-8 text-center sm:px-8 sm:pt-14 sm:pb-10">
+          {/* No canto, sob a faixa: nela não cabe no celular. Sem moldura,
+              porque aqui não há botão ao lado para fazer par. */}
+          <ThemeToggle className="absolute top-1 right-3 size-8 border-0 sm:top-3 sm:right-6 [&_svg]:size-4 sm:[&_svg]:size-[18px]" />
           {/* O h1 da home é a lista de publicações, abaixo; o nome aqui é a
               marca, não o título da página. */}
           <p>
