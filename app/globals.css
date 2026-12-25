@@ -109,7 +109,10 @@
 
    Duas camadas do mesmo degradê, metade depois e metade antes, que correm
    juntas: a de cima recortada no texto (papel | tinta), a de baixo na caixa
-   (tinta | nada). Por isso a cor da letra troca exatamente na borda da
+   (tinta | nada). Cada uma no seu elemento, o span de dentro e o de fora:
+   juntas num só (`background-clip: text, border-box`), o Firefox não pinta a
+   faixa e o título some. O respiro fica no de dentro, para as duas caixas
+   terem a mesma largura. Por isso a cor da letra troca exatamente na borda da
    faixa, e não toda de uma vez. Os 202% deixam essa borda fora da caixa no
    repouso, onde ela vazava um fio. `clone` dá a cada linha a própria faixa.
 
@@ -124,20 +127,31 @@
        a letra ainda em tinta. */
     --sweep-ink: var(--foreground);
     --sweep-band: oklch(0.86 0.006 95);
+    background-image: linear-gradient(
+      to left,
+      var(--sweep-band) 50%,
+      transparent 50%
+    );
+    background-size: 202% 84%;
+  }
+  .title-sweep > span {
     padding-inline: 0.14em;
     color: transparent;
+    background-image: linear-gradient(
+      to left,
+      var(--sweep-ink) 50%,
+      var(--foreground) 50%
+    );
+    background-size: 202% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .title-sweep,
+  .title-sweep > span {
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-    background-image:
-      linear-gradient(to left, var(--sweep-ink) 50%, var(--foreground) 50%),
-      linear-gradient(to left, var(--sweep-band) 50%, transparent 50%);
-    background-size:
-      202% 100%,
-      202% 84%;
     background-position: 0 50%;
     background-repeat: no-repeat;
-    -webkit-background-clip: text, border-box;
-    background-clip: text, border-box;
     transition: background-position 550ms var(--ease-snappy);
   }
   .dark .title-sweep {
@@ -145,21 +159,23 @@
     --sweep-band: var(--foreground);
   }
   @media (hover: hover) {
-    .group:hover .title-sweep {
+    .group:hover :is(.title-sweep, .title-sweep > span) {
       background-position: 100% 50%;
     }
   }
-  .group:focus-visible .title-sweep,
-  .group:focus-within .title-sweep {
+  .group:is(:focus-visible, :focus-within)
+    :is(.title-sweep, .title-sweep > span) {
     background-position: 100% 50%;
   }
   @media (prefers-reduced-motion: reduce) {
-    .title-sweep {
+    .title-sweep,
+    .title-sweep > span {
       transition: none;
     }
   }
   @media (forced-colors: active) {
-    .title-sweep {
+    .title-sweep,
+    .title-sweep > span {
       color: CanvasText;
       background: none;
     }

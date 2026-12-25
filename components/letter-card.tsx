@@ -130,7 +130,9 @@ function LetterCard({ letter }: { letter: LetterMeta }) {
             <Link href={`/cartas/${letter.slug}`} className="outline-none">
               <span className="absolute inset-0" />
               <span className="relative -mx-[0.14em] block">
-                <span className="title-sweep">{letter.title}</span>
+                <span className="title-sweep">
+                  <span>{letter.title}</span>
+                </span>
               </span>
             </Link>
           </h3>
@@ -266,7 +268,9 @@ function LetterListItem({
             )}
           >
             <span className="-mx-[0.14em] block">
-              <span className="title-sweep">{letter.title}</span>
+              <span className="title-sweep">
+                <span>{letter.title}</span>
+              </span>
             </span>
           </h3>
           <p
