@@ -4,7 +4,6 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { MASTHEAD_ID } from "@/components/home-masthead"
 import { BrandIcon } from "@/components/brand-icon"
 import { SubscribeDialog } from "@/components/subscribe-dialog"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -62,47 +61,22 @@ function useHiddenOnScrollDown() {
 }
 
 /**
- * Whether the home page's masthead is still on screen. Starts `true` on the
- * home page so the bar does not flash over the masthead before the observer
- * reports in.
+ * A barra das cartas. Na home não há barra: o masthead faz o papel dela.
  */
-function useMastheadInView(onHome: boolean) {
-  const [inView, setInView] = React.useState(onHome)
-
-  React.useEffect(() => {
-    const masthead = onHome ? document.getElementById(MASTHEAD_ID) : null
-    if (!masthead) {
-      const frame = requestAnimationFrame(() => setInView(false))
-      return () => cancelAnimationFrame(frame)
-    }
-    const observer = new IntersectionObserver(([entry]) =>
-      setInView(entry.isIntersecting)
-    )
-    observer.observe(masthead)
-    return () => observer.disconnect()
-  }, [onHome])
-
-  return inView
+function SiteHeader() {
+  const pathname = usePathname()
+  return pathname === "/" ? null : <Bar pathname={pathname} />
 }
 
-function SiteHeader() {
-  const scrolledDown = useHiddenOnScrollDown()
-  const pathname = usePathname()
+function Bar({ pathname }: { pathname: string }) {
+  const hidden = useHiddenOnScrollDown()
   // A letter's own URL, not the /cartas archive — same test as the footer's.
   const onLetter = /^\/cartas\/[^/]+$/.test(pathname)
-  // Na home o masthead faz o papel da barra enquanto está à vista: a barra
-  // fica fora da tela, e fora da ordem de Tab (`inert`), e só desce quando
-  // ele sai. Por isso ali ela é `fixed` e não `sticky` — não ocupa lugar no
-  // fluxo acima do masthead.
-  const onHome = pathname === "/"
-  const behindMasthead = useMastheadInView(onHome)
-  const hidden = scrolledDown || behindMasthead
 
   return (
     <header
-      inert={behindMasthead}
       className={cn(
-        onHome ? "fixed inset-x-0 top-0 z-50" : "sticky top-0 z-50",
+        "sticky top-0 z-50",
         // A barra é escura nos dois temas. Os tokens de cor (`--background`,
         // `--foreground`…) são redefinidos dentro de `.dark` em globals.css, e
         // a variante `dark:` casa com qualquer descendente de `.dark`; com a
@@ -124,18 +98,13 @@ function SiteHeader() {
         // rolar para cima a traz de volta.
         hidden
           ? [
-              onLetter || behindMasthead
-                ? "-translate-y-full"
-                : "sm:-translate-y-full",
+              onLetter ? "-translate-y-full" : "sm:-translate-y-full",
               // Tabbing into a bar parked off-screen would focus something the
               // reader cannot see, so focus brings it back.
               "focus-within:translate-y-0",
               // Sliding the nav on every direction change is exactly what
               // reduced motion is asking us not to do: leave it in place.
-              // Except behind the masthead, where showing it would stack two
-              // headers; it stays off screen (and, with no transition, just
-              // appears once the masthead is gone).
-              !behindMasthead && "motion-reduce:translate-y-0",
+              "motion-reduce:translate-y-0",
             ]
           : "translate-y-0",
         "motion-reduce:transition-none"

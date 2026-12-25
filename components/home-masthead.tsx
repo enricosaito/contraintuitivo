@@ -8,9 +8,6 @@ import { formatDate, formatDateShort, formatIssue } from "@/lib/letters/format"
 import type { LetterMeta } from "@/lib/letters/types"
 import { cn } from "@/lib/utils"
 
-/** O id que a barra observa para saber se o masthead ainda está à vista. */
-export const MASTHEAD_ID = "masthead"
-
 /** Etiqueta: Archivo, caixa alta, pequena e espaçada — a voz das legendas. */
 const LABEL =
   "font-label text-[0.65rem] font-semibold tracking-[0.18em] uppercase sm:text-[0.7rem] sm:tracking-[0.22em]"
@@ -25,15 +22,14 @@ const LINK =
  *
  * Só na home. Nas cartas e no resto do site fica a barra compacta: um
  * masthead deste tamanho empurraria o título da carta para baixo da dobra.
- * Aqui ele rola com a página, e a barra compacta só aparece quando ele sai de
- * vista (ver site-header.tsx).
+ * Aqui ele rola com a página, sem barra nenhuma (ver site-header.tsx).
  *
  * No grafite fundo, o mesmo das Publicações logo abaixo no tema escuro,
  * nos dois temas.
  */
 function HomeMasthead({ latest }: { latest?: LetterMeta }) {
   return (
-    <div id={MASTHEAD_ID} className="relative">
+    <div className="relative">
       <div className="dark bg-background text-foreground">
         {/* A faixa de serviço: a carta mais recente à esquerda, o
             símbolo no meio, a assinatura à direita. Sem a data de hoje, como no jornal: a
@@ -68,7 +64,7 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
             ) : (
               <span />
             )}
-            <BrandIcon small className="h-4 text-foreground sm:h-[1.125rem]" />
+            <BrandIcon className="h-7 text-foreground sm:h-8" />
             <SubscribeDialog
               className={cn(LINK, "justify-self-end text-right uppercase")}
             >

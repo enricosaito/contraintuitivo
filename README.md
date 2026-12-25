@@ -1,7 +1,7 @@
 # Contraintuitivo
 
 Uma curadoria de filosofia, literatura, arte e tecnologia. O projeto nasceu como
-PRISMA, daí o nome do repositório.
+PRISMA, daí o nome da pasta local e do projeto na Vercel (`prisma-concept`).
 Next.js 16 (App Router) + Tailwind v4 + shadcn (`base-nova`).
 
 ## Rodando
@@ -15,7 +15,7 @@ npm run typecheck
 
 ## Vercel
 
-A pasta está ligada ao projeto `enricosaito/prisma-concept` (`.vercel/`, fora do
+A pasta está ligada ao projeto `prisma-concept` da Vercel (`.vercel/`, fora do
 Git). Comandos:
 
 ```bash
@@ -51,8 +51,8 @@ nunca o hex.
 - **Todas as seções no fundo da página.** O masthead da home e a barra são as
   exceções: escuros nos dois temas.
 - **A inversão é o destaque.** Aparece no INTUITIVO do nome e no hover do título
-  das cartas (`.title-sweep`), em que uma faixa na cor da tinta cruza o título da
-  direita para a esquerda. Guarde-a para poucos lugares.
+  das cartas (`.title-sweep`), em que uma faixa clara cruza o título da direita para a
+  esquerda, nos dois temas. Guarde-a para poucos lugares.
 - O azul Midnight Navy (`#071D44`), a onda e as linhas do mar saíram em dezembro
   de 2026.
 
@@ -66,9 +66,10 @@ nunca o hex.
 - **Símbolo** (`components/brand-icon.tsx`): um C ao contrário, cortado por um
   traço de 30°. Dê a altura por classe. Segue a cor do texto. Abaixo de ~24px,
   use `small`: o C sem o traço, que nesse tamanho embola.
-- **Ícones do navegador:** giz sobre `#151618`, em `app/icon.svg` (o C sem traço),
-  `app/favicon.ico` (16 a 64px, com o traço
-  a partir de 48px) e `app/apple-icon.png` (180px). O Next monta
+- **Ícones do navegador:** giz sobre `#151618`, em `app/icon.svg`,
+  `app/favicon.ico` (16 a 64px) e `app/apple-icon.png` (180px). O `icon.svg` e
+  o `favicon.ico` até 32px usam um desenho próprio, com o traço e os vãos mais
+  largos. O Next monta
   as tags sozinho a partir dos nomes.
 - **Imagem de compartilhamento:** `app/opengraph-image.png`, 1200×630. A versão
   clara, `public/brand/contraintuitivo-wordmark.png`, é o logo dos dados

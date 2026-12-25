@@ -102,10 +102,10 @@
   --muted: oklch(0.32 0.005 260);
 }
 
-/* O título de uma carta no hover do item: uma faixa na cor da tinta
+/* O título de uma carta no hover do item: uma faixa clara
    atravessa cada linha da direita para a esquerda, contra o sentido da
-   leitura, e a letra vira papel por onde ela passa: o título se inverte como
-   o INTUITIVO do nome.
+   leitura. No tema escuro a letra vira papel por onde ela passa, como
+   o INTUITIVO do nome; no claro ela segue em tinta.
 
    Duas camadas do mesmo degradê, metade depois e metade antes, que correm
    juntas: a de cima recortada no texto (papel | tinta), a de baixo na caixa
@@ -120,8 +120,10 @@
    título comum. */
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .title-sweep {
-    --sweep-ink: var(--background);
-    --sweep-band: var(--foreground);
+    /* Clara nos dois temas: no claro, um cinza um degrau abaixo do papel, com
+       a letra ainda em tinta. */
+    --sweep-ink: var(--foreground);
+    --sweep-band: oklch(0.86 0.006 95);
     padding-inline: 0.14em;
     color: transparent;
     -webkit-box-decoration-break: clone;
@@ -137,6 +139,10 @@
     -webkit-background-clip: text, border-box;
     background-clip: text, border-box;
     transition: background-position 550ms var(--ease-snappy);
+  }
+  .dark .title-sweep {
+    --sweep-ink: var(--background);
+    --sweep-band: var(--foreground);
   }
   @media (hover: hover) {
     .group:hover .title-sweep {
