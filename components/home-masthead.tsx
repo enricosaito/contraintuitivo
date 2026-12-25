@@ -68,7 +68,7 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
             ) : (
               <span />
             )}
-            <BrandIcon className="h-4 text-foreground sm:h-[1.125rem]" />
+            <BrandIcon small className="h-4 text-foreground sm:h-[1.125rem]" />
             <SubscribeDialog
               className={cn(LINK, "justify-self-end text-right uppercase")}
             >
@@ -81,7 +81,10 @@ function HomeMasthead({ latest }: { latest?: LetterMeta }) {
           {/* O h1 da home é a lista de publicações, abaixo; o nome aqui é a
               marca, não o título da página. */}
           <p>
-            <Wordmark stacked className="w-[clamp(15rem,80vw,34.5rem)]" />
+            <Wordmark
+              variant="stacked"
+              className="w-[clamp(15rem,80vw,34.5rem)]"
+            />
           </p>
 
           {/* Cinco destinos. Biblioteca (literatura e não ficção) e Galeria

@@ -215,7 +215,6 @@
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
   --font-serif: var(--font-heading);
-  --font-display: var(--font-display);
   /* Small caps labels — dates, reading times, section eyebrows. IBM Plex
      Sans: a grotesque whose humanist details survive at 10px, where Inter's
      neutrality left the labels with no voice at all. Everyone gets the same
