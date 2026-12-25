@@ -161,7 +161,7 @@ export default async function Page({
           className="mx-auto mt-14 flex max-w-[45rem] items-center gap-5 sm:mt-20"
         >
           <span className="h-px flex-1 bg-linear-to-r from-transparent to-muted-foreground/40" />
-          <BrandIcon className="h-3.5 text-muted-foreground/70" />
+          <BrandIcon small className="h-3.5 text-muted-foreground/70" />
           <span className="h-px flex-1 bg-linear-to-l from-transparent to-muted-foreground/40" />
         </div>
 

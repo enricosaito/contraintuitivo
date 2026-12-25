@@ -1,10 +1,5 @@
 import type { Metadata } from "next"
-import {
-  Archivo,
-  Literata,
-  Source_Serif_4,
-  Young_Serif,
-} from "next/font/google"
+import { Archivo, Literata, Source_Serif_4 } from "next/font/google"
 
 import "./globals.css"
 import { Analytics } from "@vercel/analytics/next"
@@ -33,15 +28,6 @@ const fontHeading = Source_Serif_4({
   style: ["normal", "italic"],
   axes: ["opsz"],
   variable: "--font-heading",
-})
-
-// Display face for the wordmark, and only it. One sturdy weight, with no
-// hairlines to vanish where INTUITIVO is cut out of a light block. The AV
-// symbol is drawn from "against regular" (still in public/fonts as its source).
-const fontDisplay = Young_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-display",
 })
 
 // Body copy. Literata was drawn for reading on screen, which is the whole job
@@ -107,7 +93,6 @@ export default function RootLayout({
         "font-sans",
         fontSans.variable,
         fontHeading.variable,
-        fontDisplay.variable,
         fontLabel.variable
       )}
     >

@@ -170,7 +170,7 @@ function SiteHeader() {
           tabIndex={-1}
           className="hidden justify-self-start rounded-sm text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:block"
         >
-          <BrandIcon className="h-7" />
+          <BrandIcon className="h-9" />
         </Link>
 
         {/* Um link só para o símbolo e o nome no mobile: são o mesmo destino, e
@@ -179,11 +179,14 @@ function SiteHeader() {
             mesmo motivo.) */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-[calc(var(--name)*0.45)] rounded-sm text-[length:var(--name)] text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:justify-self-center"
+          className="flex shrink-0 items-center rounded-sm text-[length:var(--name)] text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:justify-self-center"
         >
-          <BrandIcon className="h-[1.15em] sm:hidden" />
-          <Wordmark stacked className="w-[3.75em] md:hidden" />
-          <Wordmark className="hidden w-[min(calc(100vw-450px),394px)] md:block" />
+          <Wordmark variant="lockup" className="w-[5.9em] sm:hidden" />
+          <Wordmark
+            variant="stacked"
+            className="hidden w-[3.75em] sm:block md:hidden"
+          />
+          <Wordmark className="hidden w-[min(calc(100vw-450px),390px)] md:block" />
         </Link>
 
         {/* Um <div> e não um <nav>: o que fica aqui é um controle de tema e um

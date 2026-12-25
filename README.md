@@ -59,14 +59,16 @@ nunca o hex.
 ### O nome e o símbolo
 
 - **Nome** (`components/wordmark.tsx`): CONTRA em letra clara e INTUITIVO vazado
-  num bloco, em Young Serif. `stacked` empilha, com as duas linhas na mesma
-  largura; sem ele, numa linha, para a barra do desktop. É um SVG: dê a largura
-  por classe. As medidas são da Young Serif, então trocar a fonte pede medir de
-  novo (está explicado no arquivo).
-- **Símbolo** (`components/brand-icon.tsx`): um A e o mesmo A de ponta-cabeça.
-  Dê a altura por classe. Segue a cor do texto.
-- **Ícones do navegador:** giz sobre `#151618`, em `app/icon.svg`,
-  `app/favicon.ico` (16/32/48/64px) e `app/apple-icon.png` (180px). O Next monta
+  num bloco, em Libre Caslon Text Bold. As letras são contornos, não texto: o
+  site não carrega essa fonte. Três montagens em `variant`: `inline` (numa
+  linha), `stacked` (empilhado) e `lockup` (empilhado, com o símbolo num
+  quadrado ao lado). Dê a largura por classe.
+- **Símbolo** (`components/brand-icon.tsx`): um C ao contrário, cortado por um
+  traço de 30°. Dê a altura por classe. Segue a cor do texto. Abaixo de ~24px,
+  use `small`: o C sem o traço, que nesse tamanho embola.
+- **Ícones do navegador:** giz sobre `#151618`, em `app/icon.svg` (o C sem traço),
+  `app/favicon.ico` (16 a 64px, com o traço
+  a partir de 48px) e `app/apple-icon.png` (180px). O Next monta
   as tags sozinho a partir dos nomes.
 - **Imagem de compartilhamento:** `app/opengraph-image.png`, 1200×630. A versão
   clara, `public/brand/contraintuitivo-wordmark.png`, é o logo dos dados
@@ -78,7 +80,6 @@ Todas do Google Fonts, configuradas em `app/layout.tsx`:
 
 | Fonte          | Classe         | Onde                                           |
 | -------------- | -------------- | ---------------------------------------------- |
-| Young Serif    | `font-display` | Só o nome                                      |
 | Source Serif 4 | `font-heading` | Títulos                                        |
 | Literata       | `font-sans`    | Texto das cartas e da interface                |
 | Archivo        | `font-label`   | Datas, etiquetas, menu e botões, em caixa alta |

@@ -74,13 +74,13 @@ function SubscribeDialog({
             {/* `m-auto` centra na vertical quando cabe e deixa rolar do topo
               quando não cabe — `justify-center` cortaria o alto. */}
             <div className="m-auto flex w-full max-w-md flex-col items-center px-5 py-20 text-center">
-              <BrandIcon className="h-9 sm:h-10" />
+              <BrandIcon className="h-14" />
 
               {/* O nome da publicação no logotipo, como a capa de uma
                   revista. Para o leitor de tela o título diz o que a tela é. */}
               <Dialog.Title className="mt-8 font-normal">
                 <span className="sr-only">Assine o </span>
-                <Wordmark stacked className="w-[min(74vw,23rem)]" />
+                <Wordmark variant="stacked" className="w-[min(74vw,23rem)]" />
               </Dialog.Title>
 
               <Dialog.Description className="mt-5 font-heading text-lg text-pretty text-muted-foreground italic sm:text-xl">
