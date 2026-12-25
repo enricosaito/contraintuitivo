@@ -5,7 +5,7 @@ issue: 1
 date: 2026-12-29
 category: Arte
 readingMinutes: 5
-dek: A coragem de ser um iniciante e como começar algo novo para 2027.
+dek: A necessidade de ser um iniciante e como começar algo novo para 2027.
 cover:
   src: /covers/tudo-que-precisava-ser-dito-ja-foi-dito.jpg
   alt: >-
