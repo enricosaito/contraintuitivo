@@ -14,9 +14,9 @@ export const site = {
   // "arms" — então não é citação e não leva crédito, e não deve ser
   // "corrigida" para uma tradução do Shakespeare.
   motto: "Aponte contra um mar de problemas",
-  // The canonical host, with the `www.` — the apex 308s here, and this feeds
-  // `metadataBase`, and the OG tags.
-  url: "https://www.contraintuitivo.com.br",
+  // The canonical host, no `www.`. It feeds `metadataBase` and the OG tags.
+  // Not contraintuitivo.com.br: that domain redirects to the Substack.
+  url: "https://enrico.work",
   /** A publicação no Substack, que guarda a lista e envia as cartas. */
   substack: "https://enricosaito.substack.com",
   instagram: "https://instagram.com/o.contraintuitivo",
